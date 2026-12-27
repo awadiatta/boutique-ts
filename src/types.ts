@@ -1,14 +1,19 @@
-export type Categorie = "vetements" | "chaussures" | "accessoires" | "maison";
+
+export type Categorie =
+    | "vetements"
+    | "accessoires"
+    | "maison"
+    | "chaussures";
 
 export type Produit = {
-  readonly id: number;
-  nom: string;
-  prix: number; // en francs CFA
-  categorie: Categorie;
-  stock: number;
+    readonly id: number;
+    nom: string;
+    prix: number;
+    categorie: Categorie;
+    stock: number;
 };
 
 export type LignePanier = {
-  produit: Produit;
-  quantite: number;
+    produit: Produit;
+    quantite: number;
 };
