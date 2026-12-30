@@ -1,69 +1,232 @@
 
+/* =================================
+   STYLE GENERAL
+================================= */
 
-.btn-ajouter {
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3f4f6;
+    color: #1f2937;
+}
+
+/* =================================
+   EN-TETE
+================================= */
+
+#entete {
+    background-color: #172554;
+    color: white;
+    padding: 25px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#entete h1 {
+    font-size: 26px;
+}
+
+#entete p {
+    font-size: 16px;
+}
+
+/* =================================
+   PAGE PRINCIPALE
+================================= */
+
+#page {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 25px;
+    padding: 30px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+/* =================================
+   FILTRES
+================================= */
+
+#filtres {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+#recherche,
+#filtre-categorie {
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background-color: white;
+    font-size: 15px;
+}
+
+#recherche {
+    flex: 1;
+}
+
+#filtre-categorie {
+    min-width: 180px;
+}
+
+/* =================================
+   GRILLE DU CATALOGUE
+================================= */
+
+#catalogue {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* =================================
+   CARTES PRODUITS
+================================= */
+
+.carte {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s;
+}
+
+.carte:hover {
+    transform: translateY(-4px);
+}
+
+.carte h3 {
+    color: #172554;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.carte .prix {
+    color: #2563eb;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+/* =================================
+   BOUTONS
+================================= */
+
+.carte button {
+    width: 100%;
+    padding: 12px;
     background-color: #2563eb;
     color: white;
     border: none;
-    padding: 10px 15px;
-    border-radius: 6px;
+    border-radius: 7px;
     cursor: pointer;
-    margin-top: 12px;
-    width: 100%;
+    font-weight: bold;
 }
 
-.btn-ajouter:hover {
+.carte button:hover:not(:disabled) {
     background-color: #1d4ed8;
 }
+
+.carte button:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+}
+
+/* =================================
+   PANIER
+================================= */
+
+#panier {
+    background-color: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    height: fit-content;
+}
+
+#panier h2 {
+    color: #172554;
+    margin-bottom: 20px;
+}
+
+#lignes-panier {
+    list-style: none;
+}
+
+#lignes-panier li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+#panier p {
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+/* =================================
+   BOUTON RETIRER
+================================= */
 
 .btn-supprimer {
     background-color: #dc2626;
     color: white;
     border: none;
-    padding: 6px 10px;
+    padding: 7px 10px;
     border-radius: 5px;
     cursor: pointer;
-    margin: 5px;
 }
 
 .btn-supprimer:hover {
-    background-color: #b91c1c;
+    background-color: #991b1b;
 }
 
-#lignes-panier li {
-    padding: 10px 0;
-    border-bottom: 1px solid #e5e7eb;
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 900px) {
+
+    #page {
+        grid-template-columns: 1fr;
+    }
+
+    #catalogue {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
 }
 
-.btn-ajouter {
-    background-color: #2563eb;
-    color: white;
-    border: none;
-    padding: 10px 15px;
-    border-radius: 6px;
-    cursor: pointer;
-    margin-top: 12px;
-    width: 100%;
-}
+@media (max-width: 550px) {
 
-.btn-ajouter:hover {
-    background-color: #1d4ed8;
-}
+    #entete {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
 
-.btn-supprimer {
-    background-color: #dc2626;
-    color: white;
-    border: none;
-    padding: 6px 10px;
-    border-radius: 5px;
-    cursor: pointer;
-    margin: 5px;
-}
+    #filtres {
+        flex-direction: column;
+    }
 
-.btn-supprimer:hover {
-    background-color: #b91c1c;
-}
+    #catalogue {
+        grid-template-columns: 1fr;
+    }
 
-#lignes-panier li {
-    padding: 10px 0;
-    border-bottom: 1px solid #e5e7eb;
+    #page {
+        padding: 15px;
+    }
+
 }
